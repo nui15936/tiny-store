@@ -19,9 +19,6 @@ everything pokes the DOM directly:
   arrives after a newer call with the same key, so a slow reply can
   never overwrite fresher state.
 
-The store is a *display copy only* — your server stays the source of
-truth.
-
 Only a single namespace, `tinyStore`, is exposed; the store itself
 and the other internals cannot be touched from outside.
 
@@ -84,7 +81,7 @@ renderers, and the timer bookkeeping are not exposed):
 ## Constraints
 
 - **Browser-first.** It uses `document`, `fetch`, and timers. In Node it expects an environment with a `document` stub.
-- **The store is a display copy only.** Keep the source of truth on your server.
+- The store holds in-memory UI state only. It has no persistence (e.g. localStorage), automatic server synchronization, or optimistic update mechanism.
 - **`setState` overwrites top-level keys only.** No partial updates of nested objects, and no skipping when the value is unchanged.
 - **`onRender` has no unregister.** It is designed for long-lived views that live as long as the page. (Duplicate registration of the same function is prevented automatically.)
 - **`show` / `hide` only switch the inline `display`.** They do not affect elements hidden via CSS classes.

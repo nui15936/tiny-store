@@ -1,9 +1,9 @@
-// tiny-store 0.1.0 — a tiny, dependency-free UI state layer for
+// tiny-store 0.1.1 — a tiny, dependency-free UI state layer for
 // plain browser pages. Single file, no build step.
 // Four pieces: a central store + render registry, show/hide helpers,
 // a polling registrar, and a fetch helper that discards stale
-// responses and errors. The store is a display copy only; the
-// server stays the source of truth. Keep this file small
+// responses and errors. The store holds in-memory UI state
+// only, with no persistence or synchronization. Keep this file small
 // (~120 lines max).
 //
 // Extracted from comfy-harness (public/ui.js); the store internals

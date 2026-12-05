@@ -18,7 +18,7 @@ assert.ok(src.split("\n").length <= 120, "tiny-store.js stays within the 120-lin
 // Package metadata and license.
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"));
 assert.strictEqual(pkg.name, "tiny-store");
-assert.strictEqual(pkg.version, "0.1.0");
+assert.strictEqual(pkg.version, "0.1.1");
 assert.strictEqual(pkg.license, "MIT");
 assert.strictEqual(pkg.main, "tiny-store.js");
 const license = fs.readFileSync(path.join(root, "LICENSE"), "utf8");
